@@ -323,7 +323,7 @@ body::before{content:'';position:fixed;inset-inline:0;top:0;height:var(--sat);z-
 :root[data-native-kb] #app,:root[data-native-kb] body.resting #app,:root[data-native-kb] body.no-tabbar.resting #app{padding-bottom:calc(88px + var(--native-kb))}
 /* Keep the last workout controls clear of the mobile overlays without adding a second
    screenful of blank scroll space. The stacked rest timer needs the larger reserve. */
-body.resting #app{padding-bottom:calc(166px + var(--sab))}
+body.resting #app{padding-bottom:calc(174px + var(--sab))}
 /* The workout screen has no tab bar (App.jsx): only the docked rest bar, when it is there. */
 body.no-tabbar #app{padding-bottom:calc(24px + var(--sab))}
 body.no-tabbar.resting #app{padding-bottom:calc(96px + var(--sab))}
@@ -1263,6 +1263,7 @@ body.chips-dragging *{cursor:inherit}
    placement, so its box is the track's padding box, as in the flex version. */
 .seg-inline{display:grid;grid-auto-flow:column;grid-auto-columns:1fr}
 .seg-inline button{padding:5px 12px;font-size:var(--fs-footnote);min-height:28px}
+.seg-inline button::before{inset:-8px 0}
 .seg-inline button span{white-space:nowrap}
 .seg-inline button .icn{font-size:.875rem}
 
@@ -2287,7 +2288,7 @@ button.whdr-gym{color:var(--acc-ink);cursor:pointer}
    no tab bar (body.no-tabbar, App.jsx), the bar is docked to the bottom edge; anywhere else it
    sits just above the tab bar. */
 #timer{
-  position:fixed;inset-inline-start:12px;inset-inline-end:12px;bottom:calc(92px + var(--sab));z-index:60;
+  position:fixed;inset-inline-start:12px;inset-inline-end:12px;bottom:calc(100px + var(--sab));z-index:60;
   /* nearly opaque: the set rows underneath were reading through the old 82% and made the
      clock hard to pick out mid-set. The blur stays, so it still sits above the page. */
   background:var(--surface-raised);background:color-mix(in srgb,var(--surface-raised) 97%,transparent);
@@ -2335,7 +2336,7 @@ button.whdr-gym{color:var(--acc-ink);cursor:pointer}
 #timer .acts .skip{position:relative}
 #timer .acts .skip > .skip-probe{position:absolute;inset-inline-start:0;top:0;visibility:hidden;pointer-events:none;display:block;overflow:visible;width:max-content}
 #timer .acts .skip > .skip-probe > span{display:block;width:max-content;white-space:nowrap}
-#timer .acts .skip.icon-only{min-width:0}
+#timer .acts .skip.icon-only{min-width:44px}
 /* A paused rest reads as held: the clock and the bar step back until it runs again. */
 #timer.rest.paused .t,#timer.rest.paused .bar{opacity:.5}
 /* work timer (issue #16): the same bar doing the opposite job — outlined and tinted so a
@@ -2366,7 +2367,8 @@ body.no-tabbar #timer.working{box-shadow:inset 0 var(--hair) 0 var(--acc),0 -10p
 @media (max-width:359px){
   body.no-tabbar #timer,#timer{padding-inline:10px}
   #timer .t{font-size:1.5625rem}
-  #timer .acts .skip{min-width:0}
+  #timer .acts .adj{padding-inline:5px}
+  #timer .acts .skip{min-width:44px}
 }
 /* Timed holds that run themselves (lib/auto-holds.js): the chain's controls are a second row
    under the clock (RestTimer.jsx AutoRow), three equal buttons a thumb finds mid-plank. Labels
@@ -3425,7 +3427,7 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .wchip{
   --ring:var(--sep);
   flex:none;position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:2px;overflow:hidden;   /* own stacking context: WebKit lets the scaling fill ignore the rounded clip otherwise */
-  min-width:36px;height:36px;padding:0 10px;border-radius:99px;
+  min-width:44px;height:44px;padding:0 10px;border-radius:99px;
   font-size:var(--fs-footnote);font-weight:600;font-variant-numeric:tabular-nums;color:var(--label-2);
   background:var(--surface);
 }
