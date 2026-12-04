@@ -1,5 +1,10 @@
 // Bengali UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "1Y": "1Y",
+  "Time of day": "সময়",
+  "PR": "PR",
+  "{0} PR": "{0} PR",
+  "{0} PRs": "{0} PR",
   // --- What's new after an update, and the update nudge ---
   "New in {0}": "{0}-এ নতুন",
   "Shake your phone in December and the snow goes wild, like a snow globe.": "ডিসেম্বরে ফোন ঝাঁকান, আর তুষার স্নো গ্লোবের মতো পাগলের মতো ঘুরবে।",

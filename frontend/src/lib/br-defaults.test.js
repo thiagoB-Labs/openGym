@@ -42,13 +42,19 @@ describe('Brazilian defaults for new users', () => {
     expect(weekStartOf(existing)).toBe(MONDAY)
   })
 
-  it('formats numbers with decimal comma, dates as dd/mm/yyyy, and time in 24h under pt-BR', async () => {
+  it('formats numbers with decimal comma, dates as dd/mm/yyyy (or dd/mm in current year), and time in 24h under pt-BR', async () => {
+    await setLang('en')
+    const enDate = fmtDate('2026-12-04', false, true)
+    expect(enDate).not.toBe('04/12/2026')
+
     await setLang('pt-BR')
     expect(fmtNum(82.5)).toBe('82,5')
     expect(dateLocale()).toBe('pt-BR')
-    expect(new Intl.DateTimeFormat(dateLocale()).format(new Date('2026-12-03T12:00:00'))).toBe('03/12/2026')
-    expect(fmtDate('2026-12-03')).toBe('3 de dez.')
-    const ts = new Date(2026, 11, 3, 14, 30, 0).getTime()
+    expect(fmtDate('2026-12-04')).toBe('04/12')
+    expect(fmtDate('2026-12-04', false, true)).toBe('04/12/2026')
+    expect(fmtDate('2026-12-04', true)).toBe('sex., 04/12')
+    expect(fmtDate('2026-12-04', true, true)).toBe('sex., 04/12/2026')
+    const ts = new Date(2026, 11, 4, 14, 30, 0).getTime()
     expect(fmtChatTimestamp(ts, ts)).toBe('14:30')
   })
 })

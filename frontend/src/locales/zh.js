@@ -1,5 +1,10 @@
 // Simplified Chinese UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "1Y": "1Y",
+  "Time of day": "时间",
+  "PR": "PR",
+  "{0} PR": "{0} PR",
+  "{0} PRs": "{0} PR",
   // --- What's new after an update, and the update nudge ---
   "New in {0}": "{0} 新功能",
   "Shake your phone in December and the snow goes wild, like a snow globe.": "十二月摇一摇手机，雪花就会像水晶球里一样狂舞。",
