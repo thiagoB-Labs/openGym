@@ -65,7 +65,7 @@ describe('Brazilian Portuguese locale', () => {
     expect(ptBR['1Y']).toBe('1A')
     expect(ptBR.Reps).toBe('Rep.')
     expect(ptBR['Push / Pull / Legs']).toBe('Empurrar / Puxar / Pernas')
-    expect(ptBR['Check in']).toBe('Registro do dia')
+    expect(ptBR['Check in']).toBe('Entrada na academia')
     expect(ptBR['Daily check-in']).toBe('Registro do dia')
     expect(ptBR['PR: {0}']).toBe('Recorde: {0}')
     expect(ptBR['PRs: {0}']).toBe('Recordes: {0}')

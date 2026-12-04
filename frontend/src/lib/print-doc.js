@@ -24,6 +24,7 @@
 // Nothing here bundles a PDF library: the browser's print dialog or the phone's print sheet
 // renders the PDF.
 import { t, getLang, RTL_LANGS, dateLocale } from './i18n-core.js'
+import { fmtDate } from './format.js'
 import { MOBILE, printHtml } from './mobile.js'
 
 export const esc = str => String(str == null ? '' : str)
@@ -62,6 +63,7 @@ export function paperDate(iso) {
   if (!iso) return ''
   const d = new Date(iso + 'T12:00:00')
   if (Number.isNaN(d.getTime())) return iso
+  if (dateLocale() === 'pt-BR') return fmtDate(iso)
   return d.toLocaleDateString(dateLocale(), { day: 'numeric', month: 'short', year: 'numeric' })
 }
 

@@ -8,6 +8,7 @@ import { useStore } from '../store/useStore.js'
 import { useUI } from '../store/useUI.js'
 import { t, tn } from '../lib/i18n.js'
 import { dateLocale } from '../lib/i18n-core.js'
+import { fmtDate, isoOf } from '../lib/format.js'
 import { api, webauthnOK, createPasskey } from '../lib/api.js'
 import { copyText } from '../lib/clipboard.js'
 import { deviceLinkUrl, deviceLabel } from '../lib/device-link.js'
@@ -30,15 +31,16 @@ const LINK_MINUTES = 10
 const CHALLENGE_FRESH_MS = 4 * 60000
 
 // The year only when it is not this one, so "Added … · Last used …" fits on one line.
-const when = iso => {
+export const passkeyDay = iso => {
   const d = new Date(iso)
+  if (dateLocale() === 'pt-BR' && !Number.isNaN(d.getTime())) return fmtDate(isoOf(d))
   const year = d.getFullYear() !== new Date().getFullYear() ? { year: 'numeric' } : {}
   try { return d.toLocaleDateString(dateLocale(), { day: 'numeric', month: 'short', ...year }) }
   catch { return '' }
 }
 const label = (p, i) => p.name || t('Passkey {0}', i + 1)
 // "Added 3 Sep 2026 · Last used 22 Sep 2026" — a passkey from before either was recorded has none.
-const meta = p => [p.created && t('Added {0}', when(p.created)), p.lastUsed && t('Last used {0}', when(p.lastUsed))].filter(Boolean).join(' · ')
+const meta = p => [p.created && t('Added {0}', passkeyDay(p.created)), p.lastUsed && t('Last used {0}', passkeyDay(p.lastUsed))].filter(Boolean).join(' · ')
 
 // The server's refusal in the UI language. The proof codes are the password sheet's; the rest
 // are this feature's own (api/openapi.yaml, tag passkeys).
