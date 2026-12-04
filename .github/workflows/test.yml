@@ -503,7 +503,8 @@ jobs:
   # is the release machine's job (scripts/android/build-release.sh).
   android:
     needs: changes
-    if: needs.changes.outputs.android == 'true'
+    # The Android app is built upstream only; forks ship the web app.
+    if: needs.changes.outputs.android == 'true' && github.repository_owner == 'DuarteSantos8'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:

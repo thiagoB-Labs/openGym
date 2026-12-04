@@ -1,5 +1,10 @@
 // Czech UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "1Y": "1Y",
+  "Time of day": "Čas",
+  "PR": "PR",
+  "{0} PR": "{0} PR",
+  "{0} PRs": "{0} PR",
   // --- What's new after an update, and the update nudge ---
   "New in {0}": "Novinky ve {0}",
   "Shake your phone in December and the snow goes wild, like a snow globe.": "Zatřes v prosinci telefonem a sníh se rozběsní jako ve sněžítku.",

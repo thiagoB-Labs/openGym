@@ -1,7 +1,7 @@
 import { useStore } from '../store/useStore.js'
 import { useUI } from '../store/useUI.js'
 import { t } from '../lib/i18n.js'
-import { todayISO } from '../lib/format.js'
+import { todayISO, clockTimeLabel } from '../lib/format.js'
 import { MOBILE, syncReminder } from '../lib/mobile.js'
 import { enabledMeasurementFields, BP_KEY } from '../lib/measurements.js'
 import { reminderOf, withReminder, checkinLabel, EVERY_CHOICES } from '../lib/checkin-reminder.js'
@@ -55,8 +55,8 @@ function CheckinReminder({ close }) {
       <Row icon="bell" iconTint="var(--orange)" title={t('Remind me')}>
         <Switch checked={r.on} onChange={on => save({ on, ...(on && !anySet ? { items: { photos: { every: 28, since: todayISO() }, ...(isOn(S, 'body') ? { weight: { every: 7, since: todayISO() } } : {}) } } : {}) })} aria-label={t('Remind me')} />
       </Row>
-      {r.on && <Row icon="clock" iconTint="var(--purple)" title={t('Time')} subtitle={t('Mornings work best: same time, before breakfast.')}>
-        <input type="time" className="timef" value={r.time} aria-label={t('Time')} onChange={e => e.target.value && save({ time: e.target.value })} />
+      {r.on && <Row icon="clock" iconTint="var(--purple)" title={clockTimeLabel()} subtitle={t('Mornings work best: same time, before breakfast.')}>
+        <input type="time" className="timef" value={r.time} aria-label={clockTimeLabel()} onChange={e => e.target.value && save({ time: e.target.value })} />
       </Row>}
       {/* The row on Photos and Measurements is a shortcut here; off, it is only in Settings (owner 2026-11-24). */}
       <Row icon="link" iconTint="var(--blue)" title={t('Shortcut on Photos and Measurements')} subtitle={t('A row on those two pages that opens this sheet.')}>

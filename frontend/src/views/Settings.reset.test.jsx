@@ -154,9 +154,14 @@ describe('Settings — reset everything', () => {
 })
 
 describe('Settings — footer', () => {
-  it('links the source code to its home on GitHub, on About & updates', () => {
+  it('links the source code to thiagoB-Labs/openGym, credits original openGym, and shows AGPL-3.0 on About & updates', () => {
     act(() => root.render(<Settings page="about" />))
-    const link = [...host.querySelectorAll('a')].find(a => a.textContent === 'Source code')
-    expect(link.getAttribute('href')).toBe('https://github.com/DuarteSantos8/openGym')
+    const links = [...host.querySelectorAll('a')]
+    const sourceLink = links.find(a => a.textContent === 'Source code')
+    const upstreamLink = links.find(a => a.getAttribute('href') === 'https://github.com/DuarteSantos8/openGym')
+    expect(sourceLink.getAttribute('href')).toBe('https://github.com/thiagoB-Labs/openGym')
+    expect(upstreamLink).toBeTruthy()
+    expect(host.textContent).toContain('AGPL-3.0')
+    expect(host.textContent).toContain('openGym')
   })
 })

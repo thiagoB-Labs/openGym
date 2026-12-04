@@ -27,9 +27,16 @@ const DATE_SHORT = { day: 'numeric', month: 'short' }
 const DATE_LONG = { weekday: 'short', day: 'numeric', month: 'short' }
 const DATE_SHORT_Y = { ...DATE_SHORT, year: 'numeric' }
 const DATE_LONG_Y = { ...DATE_LONG, year: 'numeric' }
+const DATES = [DATE_SHORT, DATE_LONG, DATE_SHORT_Y, DATE_LONG_Y]
+const BR_SHORT = { day: '2-digit', month: '2-digit' }
+const BR_DATES = [BR_SHORT, { weekday: 'short', ...BR_SHORT }, { ...BR_SHORT, year: 'numeric' }, { weekday: 'short', ...BR_SHORT, year: 'numeric' }]
 export function fmtDate(iso, long, withYear = false) {
   const d = new Date(iso + 'T12:00:00')
-  const options = long ? (withYear ? DATE_LONG_Y : DATE_LONG) : (withYear ? DATE_SHORT_Y : DATE_SHORT)
+  // Brazilian Portuguese writes dates in digits, and names the year whenever it is not this one.
+  const br = dateLocale() === 'pt-BR'
+  const year = withYear || (br && d.getFullYear() !== new Date().getFullYear())
+  const [short, weekday, shortY, weekdayY] = br ? BR_DATES : DATES
+  const options = long ? (year ? weekdayY : weekday) : (year ? shortY : short)
   // An unreadable date says "Invalid Date" as it always did; a formatter would throw instead.
   if (Number.isNaN(d.getTime())) return d.toLocaleDateString(dateLocale(), options)
   return formatter(Intl.DateTimeFormat, dateLocale(), options).format(d)
@@ -49,6 +56,9 @@ export function fmtDateRange(from, to, long, now = new Date()) {
   const withYear = from.slice(0, 4) !== last.slice(0, 4) || from.slice(0, 4) !== year
   return from === last ? fmtDate(from, long, withYear) : fmtDate(from, long, withYear) + ' – ' + fmtDate(last, long, withYear)
 }
+// "Time" also means a duration, which some languages word differently from a time of day.
+// English has no pack, so a missing 'Time of day' falls back to plain "Time".
+export const clockTimeLabel = () => { const v = t('Time of day'); return v === 'Time of day' ? t('Time') : v }
 // In the UI language: the Latin h, m and min stood inside Arabic and Ukrainian rows.
 export function fmtDur(ms) {
   const m = Math.floor(ms / 60000)

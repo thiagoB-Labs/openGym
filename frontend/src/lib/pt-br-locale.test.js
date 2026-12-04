@@ -41,7 +41,7 @@ describe('Brazilian Portuguese locale', () => {
     // has to be taught is a number nobody reads. What the numbers stood for is asserted above.
     // If the hash fails, review the changed keys and wording before accepting a new one. From
     // frontend/: node scripts/pt-br-inheritance-fingerprint.mjs --list
-    expect(fingerprint, 'pt-PT inheritance changed; review the inherited pt-BR wording').toBe('356f5208ef2cd24633809a2e82e5f03ce5f9af428608f283496829be670d4ac4')
+    expect(fingerprint, 'pt-PT inheritance changed; review the inherited pt-BR wording').toBe('5396f849fddb08f4b48b77a8f652dc989019be8be56246503676c0e36de02a50')
   })
 
   // pt-PT labelled Unpair 'Desfazer': Undo, in Portuguese (it is pt-BR's Undo), on the button that
@@ -52,11 +52,29 @@ describe('Brazilian Portuguese locale', () => {
 
   test('does not leak European Portuguese UI terms', () => {
     const text = Object.values(ptBR).join('\n')
-    const europeanPortuguese = /(?:^|[^\p{L}])(?:ficheiro\p{L}*|telemóvel\p{L}*|ecrã\p{L}*|regist(?:o|am|ado|ada|ados|adas)|eliminad\p{L}*|definições|cronómetro|detetad\p{L}*|gémeos|abdómen|anca|coifa dos rotadores|escadora|completaste|acabaste|aguentas|definires|completares|aguenta|aguentaste|ficaste|viajares)(?=$|[^\p{L}])/iu
+    const europeanPortuguese = /(?:^|[^\p{L}])(?:ficheiro\p{L}*|telemóvel\p{L}*|ecrã\p{L}*|regist(?:o|am|ado|ada|ados|adas)|eliminad\p{L}*|definições|cronómetro|detetad\p{L}*|gémeos|abdómen|anca|coifa dos rotadores|escadora|completaste|acabaste|aguentas|definires|completares|aguenta|aguentaste|ficaste|viajares|palavra-passe|utilizador\p{L}*|sessão iniciada|supersérie\p{L}*|teu|tua|teus|tuas|registas|planeadas|subscreve|cola-o)(?=$|[^\p{L}])/iu
     expect(text).not.toMatch(europeanPortuguese)
     expect(text).not.toMatch(/[«»]/u)
     expect(ptBR.Save).toBe('Salvar')
     expect(ptBR.Settings).toBe('Configurações')
+    expect(ptBR.About).toBe('Sobre')
+    expect(ptBR.Sets).toBe('Séries')
+    expect(ptBR.Load).toBe('Carga')
+    expect(ptBR.Rest).toBe('Descanso')
+    expect(ptBR.Workout).toBe('Treino')
+    expect(ptBR['1Y']).toBe('1A')
+    expect(ptBR.Reps).toBe('Rep.')
+    expect(ptBR['Push / Pull / Legs']).toBe('Empurrar / Puxar / Pernas')
+    expect(ptBR['Check in']).toBe('Entrada na academia')
+    expect(ptBR['Daily check-in']).toBe('Registro do dia')
+    expect(ptBR['PR: {0}']).toBe('Recorde: {0}')
+    expect(ptBR['PRs: {0}']).toBe('Recordes: {0}')
+    expect(ptBR['{0} new PRs']).toBe('{0} novos recordes')
+    for (const [k, v] of Object.entries(ptBR)) {
+      // 'Ajustes' stays where it names Apple's own Settings app.
+      if (k !== 'Fine-tuning' && !/iPhone|iOS/.test(k)) expect(v, k).not.toMatch(/\bAjustes\b/i)
+      expect(v, k).not.toMatch(/\bcheck-in\b/i)
+    }
     expect(ptBR['Delete workout']).toBe('Excluir treino')
     expect(ptBR.Superset).toBe('Superset')
     expect(ptBR['Guest mode: your data lives only in this browser.']).toContain('visitante')

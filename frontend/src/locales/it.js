@@ -2,6 +2,11 @@
 export const metadata = { description: 'Diario personale di allenamento e peso corporeo' }
 
 export default {
+  "1Y": "1Y",
+  "Time of day": "Tempo",
+  "PR": "PR",
+  "{0} PR": "{0} PR",
+  "{0} PRs": "{0} PR",
   // --- What's new after an update, and the update nudge ---
   "New in {0}": "Novità della {0}",
   "Shake your phone in December and the snow goes wild, like a snow globe.": "Scuoti il telefono a dicembre e la neve impazzisce, come in una palla di neve.",

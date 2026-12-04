@@ -1,5 +1,10 @@
 // Thai UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "1Y": "1Y",
+  "Time of day": "เวลา",
+  "PR": "PR",
+  "{0} PR": "{0} PR",
+  "{0} PRs": "{0} PR",
   // --- What's new after an update, and the update nudge ---
   "New in {0}": "มีอะไรใหม่ใน {0}",
   "Shake your phone in December and the snow goes wild, like a snow globe.": "เขย่ามือถือในเดือนธันวาคม แล้วหิมะจะหมุนวนเหมือนในลูกแก้วหิมะ",

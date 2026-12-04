@@ -1,5 +1,10 @@
 // Vietnamese UI strings. Generated for openGym.
 export default {
+  "1Y": "1Y",
+  "Time of day": "Thời gian",
+  "PR": "PR",
+  "{0} PR": "{0} PR",
+  "{0} PRs": "{0} PR",
   // --- What's new after an update, and the update nudge ---
   "New in {0}": "Có gì mới trong {0}",
   "Shake your phone in December and the snow goes wild, like a snow globe.": "Lắc điện thoại vào tháng Mười Hai và tuyết sẽ quay cuồng như trong quả cầu tuyết.",

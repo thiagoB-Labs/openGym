@@ -1,5 +1,10 @@
 // Lithuanian UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "1Y": "1Y",
+  "Time of day": "Laikas",
+  "PR": "PR",
+  "{0} PR": "{0} PR",
+  "{0} PRs": { one: '{0} PR', few: '{0} PR', many: '{0} PR', other: '{0} PR' },
   // --- What's new after an update, and the update nudge ---
   "New in {0}": "Kas naujo {0}",
   "Shake your phone in December and the snow goes wild, like a snow globe.": "Gruodį pakratyk telefoną ir sniegas pasiutiškai sukasi, kaip sniego rutulyje.",

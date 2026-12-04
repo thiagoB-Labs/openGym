@@ -8,6 +8,7 @@
 // English source labels stay local to the operator surface and are translated by adminT.
 import { dateLocale } from './i18n-core.js'
 import { adminT } from './admin-i18n.js'
+import { fmtDate, isoOf } from './format.js'
 
 // The first segment of an event name is also the filter chip it belongs to.
 export const auditCat = ev => String(ev || '').split('.')[0]
@@ -211,5 +212,6 @@ export function fmtWhen(ts, now = Date.now()) {
   const sameDay = d.toDateString() === n.toDateString()
   if (sameDay) return adminT('today ') + time
   if (now - ts < 6 * 86400000 && ts <= now) return d.toLocaleDateString(dateLocale(), { weekday: 'short' }) + ' ' + time
-  return d.toLocaleDateString(dateLocale(), { day: 'numeric', month: 'short' }) + ' ' + time
+  const day = dateLocale() === 'pt-BR' ? fmtDate(isoOf(d)) : d.toLocaleDateString(dateLocale(), { day: 'numeric', month: 'short' })
+  return day + ' ' + time
 }
