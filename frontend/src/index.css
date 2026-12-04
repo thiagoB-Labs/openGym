@@ -18,28 +18,27 @@
 
 /* ---------------------------------------------------------------- tokens -- */
 :root {
-  /* surfaces — dark is the default */
-  --bg:        #000000;
-  --bg-el:     #0e0e10;   /* elevated backdrop (sheets, bars) */
-  --surface:   #1c1c1e;   /* card / grouped-list fill */
-  --surface-2: #2c2c2e;   /* pressed + nested fill */
-  --surface-3: #3a3a3c;   /* controls (segmented track, switch off) */
-  /* Things that float over the page (the tour bubble, a dialog, the rest timer, a chart's tooltip,
-     the back-to-top button): one step lighter than a card and edged with a hairline of light, so
-     in the dark theme they read as lifted rather than as one more card under a shadow you cannot
-     see on black (redesign 1.4.5, P11). In the light theme white with the shadow does that. */
-  --surface-raised: #2c2c2e;
-  --raised-line: rgba(255,255,255,.09);
+  /* surfaces — dark is the default (Obsidian) */
+  --bg:        #0c0e12;
+  --bg-el:     #13161c;   /* elevated backdrop (sheets, bars) */
+  --surface:   #171b22;   /* card / grouped-list fill */
+  --surface-2: #20252f;   /* pressed + nested fill */
+  --surface-3: #2a303d;   /* controls (segmented track, switch off) */
+  --surface-raised: #232833;
+  --raised-line: rgba(255,255,255,.11);
+  --card-line: rgba(255,255,255,.06);
+  --shadow-card: none;
+  --shadow-float: 0 14px 36px -8px rgba(0,0,0,.65);
 
   /* text */
-  --label:     #ffffff;
-  --label-2:   rgba(235,235,245,.60);
+  --label:     #f5f7fa;
+  --label-2:   rgba(235,235,245,.68);
   --label-3:   rgba(235,235,245,.32);
   --label-4:   rgba(235,235,245,.18);
-  --label-dim: rgba(235,235,245,.55);   /* .50 was 4.1:1 on a dialog's #2c2c2e; .55 is 4.7:1 there */
+  --label-dim: rgba(235,235,245,.62);
 
   /* lines */
-  --sep:       rgba(84,84,88,.60);
+  --sep:       rgba(148,163,184,.22);
   --sep-op:    rgba(84,84,88,.34);   /* for edges sitting over blur */
   --hair:      .5px;
 
@@ -61,8 +60,8 @@
   --acc-ink: var(--acc);
 
   /* geometry */
-  --r-sm:8px; --r:12px; --r-lg:16px; --r-xl:22px; --r-card:14px;
-  --pad:16px;
+  --r-sm:8px; --r:12px; --r-lg:20px; --r-xl:24px; --r-card:16px;
+  --pad:16px; --gap-card:12px; --pad-card:16px;
   --icon-stroke:1.7;
 
   /* type scale (redesign 1.4.5, P1): the iPhone's text styles, in rem so a browser's text size
@@ -113,24 +112,24 @@
 }
 
 :root[data-theme="light"] {
-  --bg:        #f2f2f7;
-  --bg-el:     #f7f7fa;
+  --bg:        #f4f5f7;
+  --bg-el:     #fafbfc;
   --surface:   #ffffff;
-  --surface-2: #ececef;
-  --surface-3: #e3e3e8;
+  --surface-2: #edeff3;
+  --surface-3: #e2e5eb;
   --surface-raised: #ffffff;
-  --raised-line: rgba(60,60,67,.10);
+  --raised-line: rgba(15,18,24,.10);
+  --card-line: rgba(15,18,24,.07);
+  --shadow-card: 0 1px 2px rgba(15,18,24,.04), 0 6px 18px -6px rgba(15,18,24,.06);
+  --shadow-float: 0 12px 32px -8px rgba(15,18,24,.16);
 
-  --label:     #000000;
-  /* .75, not the system's .60: at .60 the secondary text was 3.5:1 on a white card and 3.2:1 on
-     the grey page, under the 4.5:1 that 13-15px text needs. .75 is 5.2:1 and 4.9:1, still
-     plainly the second voice next to the black (design review 1.4.5). */
-  --label-2:   rgba(60,60,67,.75);
+  --label:     #0f1218;
+  --label-2:   rgba(30,36,48,.78);
   --label-3:   rgba(60,60,67,.30);
   --label-4:   rgba(60,60,67,.16);
   --label-dim: var(--label-2);
 
-  --sep:       rgba(60,60,67,.29);
+  --sep:       rgba(15,18,24,.16);
   --sep-op:    rgba(60,60,67,.20);
 
   --blue:#007aff; --green:#34c759; --red:#ff3b30; --orange:#ff9500;
@@ -231,7 +230,7 @@ html{
 }
 body{
   background:var(--bg);color:var(--label);
-  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display','Segoe UI',Roboto,system-ui,sans-serif;
+  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display','Segoe UI',Roboto,'Inter',system-ui,sans-serif;
   font-size:var(--fs-body);line-height:var(--lh-body);letter-spacing:var(--ls-body);
   min-height:100vh;min-height:100dvh;overscroll-behavior-y:none;overflow-x:clip;
   -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
@@ -324,7 +323,7 @@ body::before{content:'';position:fixed;inset-inline:0;top:0;height:var(--sat);z-
 :root[data-native-kb] #app,:root[data-native-kb] body.resting #app,:root[data-native-kb] body.no-tabbar.resting #app{padding-bottom:calc(88px + var(--native-kb))}
 /* Keep the last workout controls clear of the mobile overlays without adding a second
    screenful of blank scroll space. The stacked rest timer needs the larger reserve. */
-body.resting #app{padding-bottom:calc(166px + var(--sab))}
+body.resting #app{padding-bottom:calc(174px + var(--sab))}
 /* The workout screen has no tab bar (App.jsx): only the docked rest bar, when it is there. */
 body.no-tabbar #app{padding-bottom:calc(24px + var(--sab))}
 body.no-tabbar.resting #app{padding-bottom:calc(96px + var(--sab))}
@@ -448,6 +447,7 @@ button.conn:active{filter:brightness(1.12)}
    only grow vertically or the neighbour would steal the edge of the tap. */
 .iconbtn,.chip,.seg button,.helpbtn{position:relative}
 .iconbtn::before,.chip::before,.seg button::before,.helpbtn::before{content:'';position:absolute;inset:-6px}
+.iconbtn::before{inset:-7px}
 .seg button::before{inset:-6px 0}
 /* More of the same (tap-target probe, 1.4.5 UX round): the guest line's × was 26 px, the links
    under About 15 px tall, a small button 35, a switch 31. Each keeps its painted size and gets a
@@ -485,7 +485,7 @@ h4.sec{
 /* One card header for Home (components/CardHead.jsx, redesign 1.4.5 P2): icon, a small line, a
    17/600 title, an optional subtitle, at most one trailing control. */
 .card-head{display:flex;align-items:center;gap:8px;min-width:0}
-.card-head-main{display:flex;align-items:center;gap:10px;flex:1;min-width:0;text-align:start;color:inherit}
+.card-head-main{display:flex;align-items:center;gap:10px;flex:1;min-width:0;min-height:44px;text-align:start;color:inherit}
 .card-head-toggle{padding:0;border:0;background:none;font:inherit;cursor:pointer}
 .card-head-t{display:flex;flex-direction:column;gap:1px;flex:1;min-width:0}
 .card-head-title{font-size:var(--fs-body);font-weight:600;line-height:1.25;letter-spacing:var(--ls-body);overflow-wrap:break-word;text-wrap:balance}
@@ -513,7 +513,8 @@ h4.sec{
 /* ----------------------------------------------------------------- card -- */
 .card{
   background:var(--surface);border-radius:var(--r-card);
-  padding:16px;margin-bottom:12px;
+  padding:var(--pad-card);margin-bottom:var(--gap-card);
+  border:1px solid var(--card-line);box-shadow:var(--shadow-card);
 }
 .card .big{font-size:1.875rem;font-weight:600;letter-spacing:-.026em;line-height:1.1}
 /* Arrange your own Home and Stats (components/PageLayout.jsx, #1119). A folded card is one line
@@ -521,7 +522,8 @@ h4.sec{
 .fold{margin-bottom:12px}
 .fold-h{
   display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;
-  padding:12px 16px;border:0;border-radius:var(--r-card);background:var(--surface);color:var(--label);
+  padding:12px 16px;border:1px solid var(--card-line);border-radius:var(--r-card);background:var(--surface);color:var(--label);
+  box-shadow:var(--shadow-card);
   font:inherit;font-weight:600;text-align:start;cursor:pointer;
   transition:transform var(--fast) var(--ease)
 }
@@ -617,15 +619,17 @@ h4.sec{
 .lrow-i{
   width:29px;height:29px;border-radius:7px;flex:none;font-size:1.125rem;
   display:flex;align-items:center;justify-content:center;
-  background:var(--tint,var(--acc));color:#fff;
+  background:var(--surface-2);background:color-mix(in srgb,var(--tint,var(--acc)) 16%,var(--surface-2));
+  color:color-mix(in srgb,var(--tint,var(--acc-ink)) 70%,var(--label));
 }
-/* A tile on the accent itself (no tint of its own, or the accent passed as one) takes the text
-   colour made for the accent, and a green tile the one made for green: white on the brand's light
-   green was 1.5:1. :where() keeps these as weak as .lrow-i, so a class that paints its own tile
-   (.rec-i, .act-i, .rest) still wins. */
+:root[data-theme="light"] .lrow-i{
+  color:color-mix(in srgb,var(--tint,var(--acc-ink)) 50%,var(--label));
+}
+@supports not (color: color-mix(in srgb, red 50%, blue)){
+  .lrow-i{color:var(--label)}
+  :root[data-theme="light"] .lrow-i{color:var(--label)}
+}
 :root{--on-green:#fff}
-.lrow-i:where(:not([style]),[style*="var(--acc)"]){color:var(--on-acc)}
-.lrow-i:where([style*="var(--green)"]){color:var(--on-green)}
 /* The title column never shrinks below its own longest word. With a basis of 0 and min-width:0 it
    only got what a capped value left over, and on a 320px phone "Progression" (96px) was painted over
    by "Linear progression" in a 37px box; min-width:auto — the flex default — is exactly the floor
@@ -678,7 +682,7 @@ h4.sec{
 }
 .lrow-c{color:var(--label);font-size:var(--fs-subhead);flex:none;--icon-stroke:2.4}
 .lrow-k{color:var(--acc-ink);font-size:var(--fs-body);flex:none;--icon-stroke:2.4}
-.lrow.danger,.lrow.danger .lrow-t{color:var(--red)}
+.lrow.danger,.lrow.danger .lrow-t{color:var(--red-ink)}
 /* A routine slot's backup (#978): the name and plan open its own settings, the cross beside it
    removes it. Two buttons side by side, since a button may not hold another. */
 .backup-row{padding-block:0;gap:4px}
@@ -721,7 +725,7 @@ h4.sec{
 .btn.primary{background:var(--acc);color:var(--on-acc)}
 .btn.primary:active{background:var(--acc-2)}
 .btn.tinted{background:var(--acc-soft);color:var(--acc-ink)}
-.btn.danger{background:rgba(255,69,58,0.15);background:color-mix(in srgb,var(--red) 15%,transparent);color:var(--red)}
+.btn.danger{background:rgba(255,69,58,0.15);background:color-mix(in srgb,var(--red) 15%,transparent);color:var(--red-ink)}
 .btn.ghost,.btn.plain{background:none;color:var(--acc-ink);font-weight:400}
 /* a ghost or plain button is a control: it scales like the others, no fill flash (P13) */
 /* The quiet text button: Cancel and Done under a sheet's main button, "Lost access?" and "Continue
@@ -811,7 +815,8 @@ h4.sec{
    Transparency) sit at the very end of this file: see "translucency fallbacks" there. */
 
 /* ------------------------------------------------------------ week strip -- */
-.week{display:flex;justify-content:space-between;gap:4px}
+.week{display:flex;justify-content:space-between;gap:2px}
+.card:has(.week){padding-inline:12px}
 .wday{
   flex:1;text-align:center;padding:8px 2px 9px;border-radius:10px;
   background:none;border:none;transition:background var(--fast);
@@ -837,7 +842,8 @@ h4.sec{
 .list{display:flex;flex-direction:column;gap:8px}
 .item{
   display:flex;align-items:center;gap:12px;background:var(--surface);
-  border-radius:var(--r-card);padding:10px 12px;min-height:60px;
+  border:1px solid var(--card-line);box-shadow:var(--shadow-card);
+  border-radius:var(--r-card);padding:12px 14px;min-height:60px;
   transition:background var(--fast);text-align: start;width:100%;
 }
 .item:not(.tap-host):active{background:var(--press-fill)}
@@ -1146,6 +1152,7 @@ body.chips-dragging *{cursor:inherit}
   background:var(--label-3);color:var(--bg);display:flex;align-items:center;
   justify-content:center;font-size:var(--fs-caption2);--icon-stroke:3;
 }
+.searchf .clear::before,.search .clear::before{content:'';position:absolute;inset:-11px}
 /* legacy .search wrapper */
 .search{position:relative}
 .search .input{padding-inline-start:35px;background:var(--surface-2);border-radius:10px}
@@ -1256,6 +1263,7 @@ body.chips-dragging *{cursor:inherit}
    placement, so its box is the track's padding box, as in the flex version. */
 .seg-inline{display:grid;grid-auto-flow:column;grid-auto-columns:1fr}
 .seg-inline button{padding:5px 12px;font-size:var(--fs-footnote);min-height:28px}
+.seg-inline button::before{inset:-8px 0}
 .seg-inline button span{white-space:nowrap}
 .seg-inline button .icn{font-size:.875rem}
 
@@ -1452,7 +1460,7 @@ button.whdr-gym{color:var(--acc-ink);cursor:pointer}
 .whdr-gym .icon,.whdr-gym svg{width:13px;height:13px;flex:none}
 .gym-of-list .icon,.gym-of-list svg{width:13px;height:13px;vertical-align:-2px}
 .btn.pill.whdr-finish{width:auto;flex:none;padding:8px 16px;border-radius:99px;font-size:var(--fs-subhead);max-width:40%;position:relative}
-.btn.pill.whdr-finish::before{content:'';position:absolute;inset:-4px 0}   /* 38px pill, 46px target; vertical only so the ⋯ button keeps its edge */
+.btn.pill.whdr-finish::before{content:'';position:absolute;inset:-5px 0}
 /* Animations set to Small: the picture beside the exercise name, with an expand badge. */
 .wthumb{position:relative;flex:none;width:48px;height:48px;border-radius:10px;overflow:hidden;padding:0}
 .wthumb .thumb{width:48px;height:48px;border-radius:10px}
@@ -1484,14 +1492,16 @@ button.whdr-gym{color:var(--acc-ink);cursor:pointer}
 .wprog-row .wprog,.whdr.stick .wprog-row .wprog{flex:1;min-width:0;margin-bottom:0}
 .whdr.stick .wprog-row{margin-bottom:2px}
 .wvol{flex:none;font-size:var(--fs-caption);line-height:12px;color:var(--label-2);font-variant-numeric:tabular-nums;white-space:nowrap}
-.exmedia{position:relative;border-radius:var(--r-lg);overflow:hidden;background:#fff;margin-bottom:12px}
+.exmedia{position:relative;border-radius:var(--r-lg);overflow:hidden;background:#f4f5f7;border:1px solid var(--card-line);margin-bottom:12px}
 .exmedia img{width:100%;height:320px;object-fit:contain;display:block}
 .exmedia .gifhint,.exmedia .giftoggle{
   position:absolute;bottom:9px;display:inline-flex;align-items:center;gap:4px;
-  background:rgba(0,0,0,.45);color:#fff;border-radius:99px;padding:5px 11px;
+  min-height:34px;
+  background:rgba(12,14,18,.76);color:#fff;border-radius:99px;padding:5px 11px;
   font-size:var(--fs-caption);font-weight:500;
   -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
 }
+.exmedia .giftoggle::before{content:'';position:absolute;inset:-6px -4px}
 .exmedia .gifhint{inset-inline-end:9px}
 .exmedia .giftoggle{inset-inline-start:9px}
 .exmedia .gifhint .icn,.exmedia .giftoggle .icn{font-size:var(--fs-footnote)}
@@ -1525,7 +1535,10 @@ button.whdr-gym{color:var(--acc-ink);cursor:pointer}
 .exmedia.mini video{height:84px}
 .exmedia:has(> video){background:#000}
 /* a catalogue animation: drawn on white, like the stills next to it */
-.exmedia video.catvid,.exmedia:has(> video.catvid){background:#fff}
+.exmedia video.catvid,.exmedia:has(> video.catvid){background:#f4f5f7}
+@media (max-width:480px){
+  .exmedia img,.exmedia video,.exmedia-x{height:210px}
+}
 
 /* the link to a video or a guide (#246): a quiet action tile under the picture, or in its place.
    A <button>, so the reset of the browser's button look comes first. */
@@ -1814,7 +1827,7 @@ button.whdr-gym{color:var(--acc-ink);cursor:pointer}
 .setrow .stp .num{font-size:min(var(--fs-body), calc(17px * 1.12))}
 .setrow .stp.w,.sethead .w-sp{--num:calc(48px * var(--num-k))}
 .setrow .stp.r,.sethead .r-sp{--num:calc(39px * var(--num-k))}
-.setrow .stp.w,.setrow .stp.r,.sethead .w-sp,.sethead .r-sp{--btn-floor:18px;min-width:calc(var(--num) + 2*var(--btn-floor))}
+.setrow .stp.w,.setrow .stp.r,.sethead .w-sp,.sethead .r-sp{--btn-floor:22px;min-width:calc(var(--num) + 2*var(--btn-floor))}
 /* no buttons (Workout controls → steppers off): the number alone is the floor. The header
    carries the same `plain` so its columns freeze where the cells do. */
 .setrow .stp.plain,.sethead.plain .w-sp,.sethead.plain .r-sp{--btn-floor:0px}
@@ -1925,10 +1938,10 @@ button.whdr-gym{color:var(--acc-ink);cursor:pointer}
 .swpane{position:absolute;top:0;bottom:0;width:0;overflow:hidden;z-index:0}
 /* The pane is its action's colour edge to edge from the first pixel, like iOS Mail: a paler strip
    between the button and the row read as a gap (owner, 2026-11-23). Arming shows in the label. */
-.swpane.del{inset-inline-end:0;background:var(--red)}
+.swpane.del{inset-inline-end:0;background:#c81e2b}
 .swpane.cp{inset-inline-start:0;background:var(--acc)}
 .swpane button{position:absolute;top:0;bottom:0;width:100%;padding:0;color:#fff}
-.swpane.del button{inset-inline-end:0;background:var(--red)}
+.swpane.del button{inset-inline-end:0;background:#c81e2b;color:#fff}
 .swpane.cp button{inset-inline-start:0;background:var(--acc);color:var(--on-acc)}
 .swpane .lab{position:absolute;top:0;bottom:0;width:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:var(--fs-caption)}
 .swpane.del .lab{inset-inline-start:0}
@@ -2170,7 +2183,7 @@ button.whdr-gym{color:var(--acc-ink);cursor:pointer}
 /* --- menu sheet (the workout's "more" menus) --- */
 .menu-list .menu-item{min-height:52px;padding:8px 12px}
 .menu-list .menu-item .lrow-i{width:32px;height:32px;font-size:var(--fs-callout);background:var(--surface-2);color:var(--label)}
-.menu-list .menu-item.danger .tt,.menu-list .menu-item.danger .lrow-i{color:var(--red)}
+.menu-list .menu-item.danger .tt,.menu-list .menu-item.danger .lrow-i{color:var(--red-ink)}
 .menu-list .menu-item.disabled{opacity:.4;pointer-events:none}
 .menu-on{color:transparent;font-size:var(--fs-callout);flex:none}
 .menu-on.is-on{color:var(--acc-ink)}
@@ -2196,7 +2209,7 @@ button.whdr-gym{color:var(--acc-ink);cursor:pointer}
 .setextra .chip.add:disabled{opacity:.35}
 /* why the next target is what it is (issue #17) */
 .progline{
-  width:100%;display:flex;align-items:flex-start;gap:7px;margin:6px 0 2px;padding:0;
+  width:100%;min-height:44px;display:flex;align-items:center;gap:7px;margin:6px 0 2px;padding:0;
   text-align: start;font-size:var(--fs-footnote);line-height:1.38;color:var(--acc-ink);
 }
 .progline.warn{color:var(--gold-ink)}
@@ -2232,9 +2245,9 @@ button.whdr-gym{color:var(--acc-ink);cursor:pointer}
 .planline{min-width:0;overflow-wrap:anywhere}   /* one item in the tag row: wraps inside itself, never clips */
 .refline svg{flex:none;margin-top:2px;font-size:var(--fs-caption)}
 /* an exercise kept out of progression for this session, with its undo */
-.noprog{display:flex;align-items:center;gap:7px;margin:0 0 6px;font-size:var(--fs-footnote);line-height:1.38;color:var(--orange)}
+.noprog{display:flex;align-items:center;gap:7px;margin:0 0 6px;font-size:var(--fs-footnote);line-height:1.38;color:var(--orange-ink)}
 .noprog svg{flex:none}
-.noprog .chip{margin-inline-start:auto;padding:3px 11px;font-size:var(--fs-footnote);color:var(--orange);background:rgba(255,159,10,0.14);background:color-mix(in srgb,var(--orange) 14%,transparent)}
+.noprog .chip{margin-inline-start:auto;padding:3px 11px;font-size:var(--fs-footnote);color:var(--orange-ink);background:rgba(255,159,10,0.14);background:color-mix(in srgb,var(--orange) 14%,transparent)}
 
 /* start a timed set (issue #16) — sits where you'd otherwise reach for the checkbox */
 .setrow .setgo{
@@ -2275,14 +2288,15 @@ button.whdr-gym{color:var(--acc-ink);cursor:pointer}
    no tab bar (body.no-tabbar, App.jsx), the bar is docked to the bottom edge; anywhere else it
    sits just above the tab bar. */
 #timer{
-  position:fixed;inset-inline-start:12px;inset-inline-end:12px;bottom:calc(88px + var(--sab));z-index:60;
+  position:fixed;inset-inline-start:12px;inset-inline-end:12px;bottom:calc(100px + var(--sab));z-index:60;
   /* nearly opaque: the set rows underneath were reading through the old 82% and made the
      clock hard to pick out mid-set. The blur stays, so it still sits above the page. */
   background:var(--surface-raised);background:color-mix(in srgb,var(--surface-raised) 97%,transparent);
   -webkit-backdrop-filter:saturate(180%) blur(10px);backdrop-filter:saturate(180%) blur(10px);
+  border:1px solid var(--raised-line);
   border-radius:var(--r-lg);padding:12px 12px 10px;overflow:hidden;
   display:flex;align-items:center;gap:10px;
-  box-shadow:inset 0 0 0 var(--hair) var(--raised-line),0 12px 34px -8px rgba(0,0,0,.55);
+  box-shadow:var(--shadow-float);
   animation:slideup var(--med) var(--ease);
 }
 @keyframes slideup{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
@@ -2306,6 +2320,7 @@ button.whdr-gym{color:var(--acc-ink);cursor:pointer}
 #timer .lbl .icn{font-size:.625rem;flex:none;opacity:.8}
 #timer .acts{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex:1 1 auto;min-width:0}
 #timer .acts .btn{padding-top:11px;padding-bottom:11px}   /* sweaty hands, mid-set */
+#timer .acts .btn.sm{min-width:44px}
 #timer .acts .adj{padding-inline:9px;gap:2px}
 #timer .acts .btn.plain{background:var(--surface-2);color:var(--label)}
 #timer .acts .btn.plain:active{background:var(--surface-3)}
@@ -2321,7 +2336,7 @@ button.whdr-gym{color:var(--acc-ink);cursor:pointer}
 #timer .acts .skip{position:relative}
 #timer .acts .skip > .skip-probe{position:absolute;inset-inline-start:0;top:0;visibility:hidden;pointer-events:none;display:block;overflow:visible;width:max-content}
 #timer .acts .skip > .skip-probe > span{display:block;width:max-content;white-space:nowrap}
-#timer .acts .skip.icon-only{min-width:0}
+#timer .acts .skip.icon-only{min-width:44px}
 /* A paused rest reads as held: the clock and the bar step back until it runs again. */
 #timer.rest.paused .t,#timer.rest.paused .bar{opacity:.5}
 /* work timer (issue #16): the same bar doing the opposite job — outlined and tinted so a
@@ -2352,7 +2367,8 @@ body.no-tabbar #timer.working{box-shadow:inset 0 var(--hair) 0 var(--acc),0 -10p
 @media (max-width:359px){
   body.no-tabbar #timer,#timer{padding-inline:10px}
   #timer .t{font-size:1.5625rem}
-  #timer .acts .skip{min-width:0}
+  #timer .acts .adj{padding-inline:5px}
+  #timer .acts .skip{min-width:44px}
 }
 /* Timed holds that run themselves (lib/auto-holds.js): the chain's controls are a second row
    under the clock (RestTimer.jsx AutoRow), three equal buttons a thumb finds mid-plank. Labels
@@ -3047,6 +3063,7 @@ button.mchip{border:none;font:inherit;font-size:var(--fs-caption);cursor:pointer
 .pr{
   display:inline-flex;align-items:center;gap:4px;
   background:rgba(255,214,10,0.18);background:color-mix(in srgb,var(--yellow) 18%,transparent);color:var(--gold-ink);
+  box-shadow:inset 0 0 0 1px rgba(255,214,10,0.28);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--yellow) 28%,transparent);
   border-radius:6px;padding:3px 8px;font-size:var(--fs-caption);font-weight:500;
 }
 .pr .icn{font-size:var(--fs-footnote)}
@@ -3161,7 +3178,7 @@ body.totop-on.resting #app{padding-bottom:calc(232px + var(--sab))}
 .cal-d.sel-day{box-shadow:inset 0 0 0 1.5px var(--label-3)}
 .wk-ring.miss{width:.5em;height:.5em;box-shadow:inset 0 0 0 1.5px var(--label-2)}
 .wk-note-a{display:block;margin-top:6px;padding:0;border:0;background:none;color:var(--acc-ink);font:inherit;font-weight:500;cursor:pointer;min-height:24px}
-.cal-legend{display:flex;gap:14px;justify-content:center;margin-top:12px;font-size:var(--fs-caption);color:var(--label-3)}
+.cal-legend{display:flex;gap:14px;justify-content:center;margin-top:12px;font-size:var(--fs-caption);color:var(--label-2)}
 .cal-legend i{display:inline-block;width:6px;height:6px;border-radius:50%;margin-inline-end:5px}
 /* The streak in the calendar (components/StreakCalendar.jsx): an eighth column with each week's
    mark, a frozen week washed in the freeze's colour, one line on the tapped week. The marks are
@@ -3405,12 +3422,12 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
    chip is the same height whatever its state, and the row scrolls sideways (.chips), so nothing
    here can move the page while you type. 28px chips with the strip's own padding keep the row at
    about the height of the line it replaces. */
-.chips.wchips{gap:6px;padding:4px 5px 5px;margin-bottom:11px}   /* room for the current chip's ring: the strip clips; 11 + its 5px padding = 16px under the chips */
+.chips.wchips{gap:6px;padding:4px 5px 5px;margin-bottom:11px;min-height:44px;align-items:center}   /* room for the current chip's ring: the strip clips; 11 + its 5px padding = 16px under the chips */
 .whdr.stick .chips.wchips{margin-bottom:5px}   /* the pinned header's own 6px margin is the rest of the 16 */
 .wchip{
   --ring:var(--sep);
   flex:none;position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:2px;overflow:hidden;   /* own stacking context: WebKit lets the scaling fill ignore the rounded clip otherwise */
-  min-width:28px;height:28px;padding:0 8px;border-radius:99px;
+  min-width:44px;height:44px;padding:0 10px;border-radius:99px;
   font-size:var(--fs-footnote);font-weight:600;font-variant-numeric:tabular-nums;color:var(--label-2);
   background:var(--surface);
 }
@@ -3435,7 +3452,8 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 /* --- home: today's session row --- */
 .today-row{
   display:flex;align-items:center;justify-content:space-between;gap:10px;
-  margin-top:12px;padding:12px 14px;border-radius:var(--r);background:var(--surface-2);
+  margin-top:12px;padding:12px 14px;border-radius:var(--r);background:var(--acc-soft);
+  border:1px solid var(--acc-line);
   transition:background var(--fast);width:100%;text-align: start;cursor:pointer;
 }
 .today-row:active{background:var(--surface-3)}
@@ -4055,7 +4073,7 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 /* ------------------------------------------------------ stats redesign -- */
 /* The headline numbers as one divided card (app screens: KPIs are type, not tiles): three across,
    the lifetime total under them at full width. */
-.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:12px;background:var(--surface);border-radius:var(--r-card)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:12px;background:var(--surface);border:1px solid var(--card-line);box-shadow:var(--shadow-card);border-radius:var(--r-card)}
 /* Two across when the Body module is off (Settings → Modules): no Weight 30d, no empty third. */
 .kpis.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .kpis .tile{background:none;border-radius:0;padding:12px 14px;min-width:0;position:relative}
