@@ -170,7 +170,7 @@ const CHART_CSS = `
   svg .ax { font-size: 9px; fill: #8a909d; font-family: inherit; }
   svg .val { font-size: 9.5px; fill: #3b404b; font-weight: 600; font-family: inherit; }
   svg .bar { fill: #6b7180; }
-  svg .bar.hot { fill: #4d7c0f; }
+  svg .bar.hot { fill: #3e5814; }
   svg .line { fill: none; stroke: #3b404b; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
   svg .dot { fill: #3b404b; stroke: #fff; stroke-width: 1.2; }
   svg .dot.hot { fill: #a3e635; stroke: #3f6212; stroke-width: 1.4; }
@@ -214,7 +214,7 @@ const REPORT_CSS = `
   table.mus td.m { width: 26%; white-space: nowrap; }
   table.mus td.v { width: 16%; text-align: end; white-space: nowrap; color: var(--muted); }
   .hbar { height: 7pt; border-radius: 2pt; background: #6b7180; }
-  .hbar.top { background: #4d7c0f; }
+  .hbar.top { background: #3e5814; }
 
   .ex-n { font-weight: 600; overflow-wrap: anywhere; }
   .ex-n.capitalize { text-transform: capitalize; }
